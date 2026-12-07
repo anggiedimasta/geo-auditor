@@ -167,6 +167,7 @@ const HTML = `<!DOCTYPE html>
     }
 
     document.getElementById('scan').addEventListener('click', scan);
+    document.getElementById('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') scan(); });
     scan();
   </script>
 </body>
