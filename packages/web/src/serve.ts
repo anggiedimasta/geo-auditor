@@ -10,48 +10,73 @@ const HTML = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEO Auditor</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; max-width: 1000px; margin: 0 auto; }
-    h1 { margin-bottom: 0.5rem; }
-    .subtitle { color: #94a3b8; margin-bottom: 1.5rem; }
-    .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap; }
-    input, button { padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 1rem; }
-    button { cursor: pointer; background: #3b82f6; border: none; }
-    button:hover { background: #2563eb; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: oklch(0.145 0 0); color: oklch(0.985 0 0); padding: 2rem; max-width: 1000px; margin: 0 auto; }
+
+    :root {
+      --radius: 0.625rem;
+      --background: oklch(0.145 0 0);
+      --foreground: oklch(0.985 0 0);
+      --card: oklch(0.205 0 0);
+      --card-foreground: oklch(0.985 0 0);
+      --primary: oklch(0.577 0.245 27.325);
+      --primary-foreground: oklch(0.971 0.013 17.38);
+      --secondary: oklch(0.269 0 0);
+      --secondary-foreground: oklch(0.985 0 0);
+      --muted: oklch(0.269 0 0);
+      --muted-foreground: oklch(0.708 0 0);
+      --accent: oklch(0.269 0 0);
+      --accent-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.704 0.191 22.216);
+      --border: oklch(1 0 0 / 10%);
+      --input: oklch(1 0 0 / 15%);
+      --ring: oklch(0.556 0 0);
+      --success: oklch(0.6 0.15 150);
+      --warning: oklch(0.72 0.16 70);
+    }
+
+    h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted-foreground); margin-bottom: 1.5rem; font-size: 0.875rem; }
+    .controls { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap; }
+    input, button { padding: 0.5rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: 0.875rem; font-family: inherit; }
+    button { cursor: pointer; background: var(--primary); color: var(--primary-foreground); border: none; font-weight: 500; }
+    button:hover { opacity: 0.9; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .score-box { display: flex; align-items: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
-    .score-num { font-size: 3rem; font-weight: 700; }
-    .score-num.low { color: #f87171; }
-    .score-num.mid { color: #fbbf24; }
-    .score-num.high { color: #4ade80; }
-    .grade { font-size: 2rem; font-weight: 700; padding: 0.5rem 1rem; border-radius: 0.5rem; background: #1e293b; }
-    .categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-    .cat { background: #1e293b; padding: 1rem; border-radius: 0.5rem; }
-    .cat h3 { font-size: 0.875rem; color: #94a3b8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .cat .bar { height: 8px; background: #334155; border-radius: 4px; margin: 0.5rem 0; overflow: hidden; }
-    .cat .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
-    .cat .score-text { font-weight: 600; }
+    .score-box { display: flex; align-items: center; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .score-num { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .score-num.low { color: var(--destructive); }
+    .score-num.mid { color: var(--warning); }
+    .score-num.high { color: var(--success); }
+    .grade { font-size: 1.5rem; font-weight: 700; padding: 0.5rem 1rem; border-radius: var(--radius); background: var(--secondary); color: var(--secondary-foreground); }
+    .categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+    .cat { background: var(--card); border: 1px solid var(--border); padding: 1rem; border-radius: var(--radius); }
+    .cat h3 { font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+    .cat .bar { height: 6px; background: var(--muted); border-radius: 3px; margin: 0.5rem 0; overflow: hidden; }
+    .cat .bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+    .cat .score-text { font-weight: 600; font-size: 0.875rem; }
     .checks { margin: 1.5rem 0; }
-    .check { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem; border-bottom: 1px solid #334155; }
-    .check .icon { font-size: 1.25rem; flex-shrink: 0; }
-    .check .name { font-weight: 600; }
-    .check .detail { color: #94a3b8; font-size: 0.875rem; margin-top: 0.25rem; }
-    .check .priority { font-size: 0.75rem; padding: 0.125rem 0.5rem; border-radius: 0.25rem; margin-left: 0.5rem; }
-    .priority.high { background: #7f1d1d; color: #fca5a5; }
-    .priority.medium { background: #78350f; color: #fcd34d; }
-    .priority.low { background: #1e3a5f; color: #93c5fd; }
-    .fixes { background: #450a0a; padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0; }
-    .fixes h3 { color: #fca5a5; margin-bottom: 0.5rem; }
-    .fixes li { margin-left: 1.5rem; color: #fca5a5; margin-bottom: 0.25rem; }
-    .howto { background: #1e293b; padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0; }
-    .howto h3 { color: #93c5fd; margin-bottom: 0.75rem; }
-    .howto-item { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; }
-    .howto-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .howto-item .title { font-weight: 600; margin-bottom: 0.25rem; }
-    .howto-item .fix { color: #94a3b8; font-size: 0.875rem; white-space: pre-wrap; font-family: monospace; background: #0f172a; padding: 0.5rem; border-radius: 0.25rem; margin-top: 0.25rem; }
-    .status { margin-top: 1rem; color: #94a3b8; font-size: 0.875rem; }
+    .check { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    .check .icon { font-size: 1rem; flex-shrink: 0; width: 40px; }
+    .check .name { font-weight: 500; font-size: 0.875rem; }
+    .check .detail { color: var(--muted-foreground); font-size: 0.8125rem; margin-top: 0.25rem; }
+    .check .priority { font-size: 0.6875rem; padding: 0.125rem 0.5rem; border-radius: 0.25rem; margin-left: 0.5rem; font-weight: 500; }
+    .priority.high { background: oklch(0.577 0.245 27.325 / 0.2); color: oklch(0.704 0.191 22.216); }
+    .priority.medium { background: oklch(0.72 0.16 70 / 0.2); color: oklch(0.72 0.16 70); }
+    .priority.low { background: oklch(0.6 0.15 245 / 0.2); color: oklch(0.6 0.15 245); }
     .cat-section { margin: 1.5rem 0; }
-    .cat-section h2 { font-size: 1.125rem; color: #94a3b8; margin-bottom: 0.5rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }
+    .cat-section h2 { font-size: 1rem; font-weight: 600; color: var(--muted-foreground); margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fixes { background: oklch(0.577 0.245 27.325 / 0.1); border: 1px solid oklch(0.577 0.245 27.325 / 0.3); padding: 1rem; border-radius: var(--radius); margin: 1.5rem 0; }
+    .fixes h3 { color: oklch(0.704 0.191 22.216); margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+    .fixes li { margin-left: 1.5rem; color: oklch(0.704 0.191 22.216); margin-bottom: 0.25rem; font-size: 0.8125rem; }
+    .howto { background: var(--card); border: 1px solid var(--border); padding: 1rem; border-radius: var(--radius); margin: 1.5rem 0; }
+    .howto h3 { color: var(--foreground); margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 600; }
+    .howto-item { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .howto-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .howto-item .title { font-weight: 500; margin-bottom: 0.25rem; font-size: 0.875rem; }
+    .howto-item .fix { color: var(--muted-foreground); font-size: 0.8125rem; white-space: pre-wrap; font-family: var(--font-mono); background: var(--background); padding: 0.5rem; border-radius: calc(var(--radius) - 2px); margin-top: 0.25rem; border: 1px solid var(--border); }
+    .status { margin-top: 1rem; color: var(--muted-foreground); font-size: 0.8125rem; }
   </style>
 </head>
 <body>
