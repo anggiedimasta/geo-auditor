@@ -2,7 +2,8 @@
 import { audit } from '@geo-auditor/core';
 
 const args = process.argv.slice(2);
-const url = args.find((a) => !a.startsWith('--')) ?? '';
+let url = args.find((a) => !a.startsWith('--')) ?? '';
+if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
 
 if (!url) {
   console.log('Usage: geo-auditor <url>');

@@ -285,6 +285,9 @@ export function calculateGrade(percentage: number): string {
 }
 
 export async function audit(url: string): Promise<GeoReport> {
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url;
+  }
   const [html, robots, llms] = await Promise.all([
     fetchHtml(url),
     fetchText('/robots.txt', url),
