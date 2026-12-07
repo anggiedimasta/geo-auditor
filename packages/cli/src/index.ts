@@ -29,7 +29,7 @@ console.log('\nDetailed Checks:');
 for (const cat of report.categories) {
   console.log('\n  [' + cat.name + ']');
   for (const c of cat.checks) {
-    const icon = c.passed ? '[PASS]' : '[FAIL]';
+    const icon = c.passed ? 'PASS' : 'FAIL';
     console.log('    ' + icon + ' ' + c.name + ' (' + c.weight + 'pts) — ' + c.detail);
   }
 }

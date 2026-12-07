@@ -58,7 +58,7 @@ const HTML = `<!DOCTYPE html>
     .cat .score-text { font-weight: 600; font-size: 0.875rem; }
     .checks { margin: 1.5rem 0; }
     .check { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--border); }
-    .check .icon { font-size: 0.75rem; flex-shrink: 0; width: 52px; text-align: center; font-family: var(--font-mono); font-weight: 600; }
+    .check .icon { font-size: 0.75rem; flex-shrink: 0; width: 44px; text-align: center; font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: 0.05em; }
     .check .name { font-weight: 500; font-size: 0.875rem; }
     .check .detail { color: var(--muted-foreground); font-size: 0.8125rem; margin-top: 0.25rem; }
     .check .priority { font-size: 0.6875rem; padding: 0.125rem 0.5rem; border-radius: 0.25rem; margin-left: 0.5rem; font-weight: 500; }
@@ -126,7 +126,7 @@ const HTML = `<!DOCTYPE html>
           html += '<div class="cat-section"><h2>' + cat.name + '</h2>';
           for (const c of cat.checks) {
             html += '<div class="check">';
-            html += '<span class="icon">' + (c.passed ? '[PASS]' : '[FAIL]') + '</span>';
+            html += '<span class="icon">' + (c.passed ? 'PASS' : 'FAIL') + '</span>';
             html += '<div style="flex:1"><div class="name">' + c.name + ' (' + c.weight + 'pts)';
             if (!c.passed) html += '<span class="priority ' + c.priority + '">' + c.priority + '</span>';
             html += '</div><div class="detail">' + c.detail + '</div></div>';
