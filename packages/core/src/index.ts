@@ -12,7 +12,6 @@ export interface GeoReport {
   percentage: number;
   checks: GeoCheck[];
   fixes: string[];
-  llmsTxt?: string;
 }
 
 const AI_BOTS = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'OAI-SearchBot', 'Claude-Web', 'anthropic-ai'];
@@ -97,18 +96,7 @@ export function runChecks(html: string | null, robots: string | null, llms: stri
   return checks;
 }
 
-export function generateLlmsTxt(html: string | null, url: string): string {
-  const domain = new URL(url).hostname;
-  const title = html?.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.trim() ?? domain;
-  const desc = html?.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)?.[1]?.trim() ?? '';
-  const lines = [`# ${title}`, ''];
-  if (desc) { lines.push('> ' + desc, ''); }
-  lines.push('## About', '', 'This is the official website of ' + domain + '.', '', '## Key Pages', '');
-  lines.push('- / : Home page', '- /faq : Frequently Asked Questions', '- /track/stt : Shipment tracking', '- /check-price : Price calculator', '- /product : Products and services', '', '## Contact', '', 'Visit the website for contact information.', '');
-  return lines.join('\n');
-}
-
-export async function audit(url: string, generateLlms: boolean = false): Promise<GeoReport> {
+export async function audit(url: string): Promise<GeoReport> {
   const [html, robots, llms] = await Promise.all([
     fetchHtml(url),
     fetchText('/robots.txt', url),
@@ -121,9 +109,5 @@ export async function audit(url: string, generateLlms: boolean = false): Promise
   const percentage = Math.round((score / maxScore) * 100);
   const fixes = checks.filter((c) => !c.passed).map((c) => c.name + ': ' + c.detail);
 
-  const report: GeoReport = { url, score, maxScore, percentage, checks, fixes };
-  if (generateLlms || !llms) {
-    report.llmsTxt = generateLlmsTxt(html, url);
-  }
-  return report;
+  return { url, score, maxScore, percentage, checks, fixes };
 }

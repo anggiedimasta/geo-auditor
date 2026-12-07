@@ -39,7 +39,6 @@ const HTML = `<!DOCTYPE html>
   <div class="controls">
     <input id="url" value="https://lionparcel.com" style="width: 400px;" placeholder="https://example.com" />
     <button id="scan">Scan</button>
-    <label><input type="checkbox" id="genllms" checked /> Generate llms.txt</label>
   </div>
   <div id="result"></div>
   <div class="status" id="status"></div>
@@ -49,11 +48,10 @@ const HTML = `<!DOCTYPE html>
 
     async function scan() {
       const url = document.getElementById('url').value;
-      const genLlms = document.getElementById('genllms').checked;
       status.textContent = 'Scanning ' + url + '...';
       result.innerHTML = '';
       try {
-        const res = await fetch('/api/audit?url=' + encodeURIComponent(url) + '&generate=' + genLlms);
+        const res = await fetch('/api/audit?url=' + encodeURIComponent(url));
         const data = await res.json();
         const scoreClass = data.percentage >= 70 ? 'high' : data.percentage >= 40 ? 'mid' : 'low';
         let html = '<div class="score ' + scoreClass + '">' + data.score + '/' + data.maxScore + ' (' + data.percentage + '%)</div>';
@@ -67,9 +65,7 @@ const HTML = `<!DOCTYPE html>
           for (const f of data.fixes) html += '<li>' + f + '</li>';
           html += '</ul></div>';
         }
-        if (data.llmsTxt) {
-          html += '<h3 style="margin-top:1.5rem;">Generated llms.txt</h3><div class="llms">' + escapeHtml(data.llmsTxt) + '</div>';
-        }
+
         result.innerHTML = html;
         status.textContent = 'Done.';
       } catch (e) {
@@ -98,11 +94,10 @@ const server = Bun.serve({
 
     if (url.pathname === '/api/audit') {
       const targetUrl = url.searchParams.get('url') ?? '';
-      const genLlms = url.searchParams.get('generate') === 'true';
       if (!targetUrl) return Response.json({ error: 'Missing url param' }, { status: 400 });
 
       try {
-        const report = await audit(targetUrl, genLlms);
+        const report = await audit(targetUrl);
         return Response.json(report);
       } catch (e) {
         return Response.json({ error: String(e) }, { status: 500 });
