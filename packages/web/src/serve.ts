@@ -58,7 +58,7 @@ const HTML = `<!DOCTYPE html>
     .cat .score-text { font-weight: 600; font-size: 0.875rem; }
     .checks { margin: 1.5rem 0; }
     .check { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--border); }
-    .check .icon { font-size: 1rem; flex-shrink: 0; width: 40px; }
+    .check .icon { font-size: 0.75rem; flex-shrink: 0; width: 52px; text-align: center; font-family: var(--font-mono); font-weight: 600; }
     .check .name { font-weight: 500; font-size: 0.875rem; }
     .check .detail { color: var(--muted-foreground); font-size: 0.8125rem; margin-top: 0.25rem; }
     .check .priority { font-size: 0.6875rem; padding: 0.125rem 0.5rem; border-radius: 0.25rem; margin-left: 0.5rem; font-weight: 500; }
