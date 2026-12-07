@@ -13,7 +13,7 @@ if (!url) {
 
 const report = await audit(url);
 
-console.log('\n🔍 GEO Auditor — scanning ' + report.url + '\n');
+console.log('\nGEO Auditor — scanning ' + report.url + '\n');
 
 // Category scores
 console.log('Category Scores:');
@@ -29,25 +29,25 @@ console.log('\nDetailed Checks:');
 for (const cat of report.categories) {
   console.log('\n  [' + cat.name + ']');
   for (const c of cat.checks) {
-    const icon = c.passed ? '✅' : '❌';
+    const icon = c.passed ? '[PASS]' : '[FAIL]';
     console.log('    ' + icon + ' ' + c.name + ' (' + c.weight + 'pts) — ' + c.detail);
   }
 }
 
 // Priority fixes
 if (report.fixes.length > 0) {
-  console.log('\n⚠️  Priority fixes (sorted by priority):');
+  console.log('\nPriority fixes (sorted by priority):');
   for (const f of report.fixes) {
     console.log('   - ' + f);
   }
 } else {
-  console.log('\n✅ All checks passed! Perfect GEO score.');
+  console.log('\nAll checks passed! Perfect GEO score.');
 }
 
 // How to fix
 const failedWithFix = report.checks.filter((c) => !c.passed && c.howToFix);
 if (failedWithFix.length > 0) {
-  console.log('\n📋 How to fix:');
+  console.log('\nHow to fix:');
   for (const c of failedWithFix) {
     console.log('\n  [' + c.priority.toUpperCase() + '] ' + c.name);
     console.log('  ' + (c.howToFix ?? '').split('\n').join('\n  '));

@@ -55,7 +55,7 @@ const HTML = `<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>🔍 GEO Auditor</h1>
+  <h1>GEO Auditor</h1>
   <p class="subtitle">Detailed Generative Engine Optimization readiness audit</p>
   <div class="controls">
     <input id="url" value="https://lionparcel.com" style="width: 400px;" placeholder="https://example.com" />
@@ -101,7 +101,7 @@ const HTML = `<!DOCTYPE html>
           html += '<div class="cat-section"><h2>' + cat.name + '</h2>';
           for (const c of cat.checks) {
             html += '<div class="check">';
-            html += '<span class="icon">' + (c.passed ? '✅' : '❌') + '</span>';
+            html += '<span class="icon">' + (c.passed ? '[PASS]' : '[FAIL]') + '</span>';
             html += '<div style="flex:1"><div class="name">' + c.name + ' (' + c.weight + 'pts)';
             if (!c.passed) html += '<span class="priority ' + c.priority + '">' + c.priority + '</span>';
             html += '</div><div class="detail">' + c.detail + '</div></div>';
